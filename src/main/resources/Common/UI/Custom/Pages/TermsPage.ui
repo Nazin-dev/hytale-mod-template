@@ -1,0 +1,225 @@
+Group {
+  Background: (Color: #000000(0.7));
+
+  Group {
+    LayoutMode: Middle;
+
+    Group {
+      Anchor: (Width: 760, Height: 620);
+      Background: (Color: #16202e);
+      LayoutMode: Top;
+      Padding: (Horizontal: 32, Vertical: 24);
+
+      Label {
+        Anchor: (Height: 28, Bottom: 4);
+        Style: (
+          FontSize: 20,
+          HorizontalAlignment: Center,
+          RenderBold: true,
+          RenderUppercase: true,
+          TextColor: #b4c8c9,
+          LetterSpacing: 1
+        );
+        Text: "Termos de Uso";
+      }
+
+      Label {
+        Anchor: (Height: 18, Bottom: 16);
+        Style: (
+          FontSize: 13,
+          HorizontalAlignment: Center,
+          TextColor: #6a7d8f
+        );
+        Text: "Leia com atencao antes de continuar";
+      }
+
+      Group {
+        FlexWeight: 1;
+        Anchor: (Bottom: 16);
+        Background: (Color: #0d1421);
+
+        Group {
+          LayoutMode: TopScrolling;
+          Padding: (Horizontal: 20, Vertical: 14);
+          ScrollbarStyle: (
+            Spacing: 6,
+            Size: 6,
+            Background: (TexturePath: "Common/Scrollbar.png", Border: 3),
+            Handle: (TexturePath: "Common/ScrollbarHandle.png", Border: 3),
+            HoveredHandle: (TexturePath: "Common/ScrollbarHandleHovered.png", Border: 3),
+            DraggedHandle: (TexturePath: "Common/ScrollbarHandleDragged.png", Border: 3)
+          );
+
+          Label {
+            Anchor: (Bottom: 14);
+            Style: (FontSize: 15, RenderBold: true, TextColor: #b4c8c9, Wrap: true);
+            Text: "1. ACEITACAO DOS TERMOS";
+          }
+          Label {
+            Anchor: (Bottom: 18);
+            Style: (FontSize: 13, TextColor: #96a9be, Wrap: true);
+            Text: "Ao acessar e usar este servidor, voce concorda em cumprir e estar vinculado pelos presentes Termos de Uso. Se voce nao concorda com qualquer parte destes termos, voce nao deve usar este servidor. O uso continuado apos modificacoes implica aceitacao dos novos termos.";
+          }
+
+          Label {
+            Anchor: (Bottom: 14);
+            Style: (FontSize: 15, RenderBold: true, TextColor: #b4c8c9, Wrap: true);
+            Text: "2. CONDUTA DO JOGADOR";
+          }
+          Label {
+            Anchor: (Bottom: 18);
+            Style: (FontSize: 13, TextColor: #96a9be, Wrap: true);
+            Text: "Voce concorda em manter conduta respeitosa com outros jogadores. Sao proibidos: assedio, discurso de odio, trapaca, exploits, uso de cheats ou qualquer software que de vantagem injusta. Violacoes podem resultar em advertencia, suspensao ou banimento permanente sem aviso previo.";
+          }
+
+          Label {
+            Anchor: (Bottom: 14);
+            Style: (FontSize: 15, RenderBold: true, TextColor: #b4c8c9, Wrap: true);
+            Text: "3. CONTEUDO DO JOGADOR";
+          }
+          Label {
+            Anchor: (Bottom: 18);
+            Style: (FontSize: 13, TextColor: #96a9be, Wrap: true);
+            Text: "Construcoes, criacoes e qualquer conteudo gerado por voce dentro do servidor podem ser arquivados, modificados ou removidos a criterio da administracao. Voce mantem os direitos morais sobre suas criacoes, mas concede ao servidor licenca para hospeda-las e exibi-las publicamente.";
+          }
+
+          Label {
+            Anchor: (Bottom: 14);
+            Style: (FontSize: 15, RenderBold: true, TextColor: #b4c8c9, Wrap: true);
+            Text: "4. PRIVACIDADE";
+          }
+          Label {
+            Anchor: (Bottom: 18);
+            Style: (FontSize: 13, TextColor: #96a9be, Wrap: true);
+            Text: "Coletamos informacoes minimas necessarias para o funcionamento do servidor: nome de usuario, UUID, posicao no mundo, inventario e logs de acoes. Estes dados sao usados apenas para administracao e nao serao compartilhados com terceiros, exceto quando exigido por lei.";
+          }
+
+          Label {
+            Anchor: (Bottom: 14);
+            Style: (FontSize: 15, RenderBold: true, TextColor: #b4c8c9, Wrap: true);
+            Text: "5. MODIFICACOES";
+          }
+          Label {
+            Anchor: (Bottom: 18);
+            Style: (FontSize: 13, TextColor: #96a9be, Wrap: true);
+            Text: "Reservamos o direito de modificar estes termos a qualquer momento. Mudancas significativas serao anunciadas no servidor. E sua responsabilidade revisar periodicamente os termos atualizados.";
+          }
+
+          Label {
+            Anchor: (Bottom: 14);
+            Style: (FontSize: 15, RenderBold: true, TextColor: #b4c8c9, Wrap: true);
+            Text: "6. ISENCAO DE RESPONSABILIDADE";
+          }
+          Label {
+            Anchor: (Bottom: 18);
+            Style: (FontSize: 13, TextColor: #96a9be, Wrap: true);
+            Text: "O servidor e fornecido 'como esta', sem garantias de disponibilidade continua, ausencia de bugs ou perda de progresso. Em caso de wipe, falha de hardware ou ataque externo, nao garantimos a restauracao dos dados.";
+          }
+
+          Label {
+            Anchor: (Bottom: 14);
+            Style: (FontSize: 15, RenderBold: true, TextColor: #b4c8c9, Wrap: true);
+            Text: "7. ENCERRAMENTO";
+          }
+          Label {
+            Anchor: (Bottom: 8);
+            Style: (FontSize: 13, TextColor: #96a9be, Wrap: true);
+            Text: "Voce pode parar de usar o servidor a qualquer momento. Reservamos o direito de encerrar seu acesso por violacao destes termos, sem reembolso de qualquer contribuicao ou doacao feita.";
+          }
+        }
+      }
+
+      Group {
+        Anchor: (Height: 1, Bottom: 14);
+        Background: (Color: #243047);
+      }
+
+      Group {
+        Anchor: (Height: 28, Bottom: 16);
+        LayoutMode: Left;
+
+        Group #AcceptCheckbox {
+          Anchor: (Width: 24, Height: 24);
+
+          CheckBox #CheckBox {
+            Anchor: (Width: 22, Height: 22);
+            Background: (Color: #243047);
+            Padding: (Full: 4);
+            Value: false;
+            Style: (
+              Unchecked: (
+                DefaultBackground: (Color: #16202e),
+                HoveredBackground: (Color: #1d2940),
+                PressedBackground: (Color: #0d1421)
+              ),
+              Checked: (
+                DefaultBackground: (Color: #7a9cc6),
+                HoveredBackground: (Color: #96b8e0),
+                PressedBackground: (Color: #5a7a9c)
+              )
+            );
+          }
+        }
+
+        Label {
+          Anchor: (Left: 14);
+          Style: (FontSize: 14, TextColor: #ffffff, VerticalAlignment: Center, RenderBold: true);
+          Text: "Li e concordo com os termos de uso";
+        }
+      }
+
+      Group {
+        Anchor: (Height: 44);
+        LayoutMode: Left;
+
+        TextButton #RejectButton {
+          Anchor: (Width: 200, Height: 40);
+          Disabled: true;
+          Style: (
+            Default: (
+              Background: (Color: #a64545),
+              LabelStyle: (FontSize: 14, RenderBold: true, RenderUppercase: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center)
+            ),
+            Hovered: (
+              Background: (Color: #c95757),
+              LabelStyle: (FontSize: 14, RenderBold: true, RenderUppercase: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center)
+            ),
+            Pressed: (
+              Background: (Color: #832929),
+              LabelStyle: (FontSize: 14, RenderBold: true, RenderUppercase: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center)
+            ),
+            Disabled: (
+              Background: (Color: #3a2727),
+              LabelStyle: (FontSize: 14, RenderBold: true, RenderUppercase: true, TextColor: #797b7c, HorizontalAlignment: Center, VerticalAlignment: Center)
+            )
+          );
+          Text: "Recusar";
+        }
+
+        TextButton #AcceptButton {
+          Anchor: (Width: 200, Height: 40, Left: 16);
+          Disabled: true;
+          Style: (
+            Default: (
+              Background: (Color: #7a9cc6),
+              LabelStyle: (FontSize: 14, RenderBold: true, RenderUppercase: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center)
+            ),
+            Hovered: (
+              Background: (Color: #96b8e0),
+              LabelStyle: (FontSize: 14, RenderBold: true, RenderUppercase: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center)
+            ),
+            Pressed: (
+              Background: (Color: #5a7a9c),
+              LabelStyle: (FontSize: 14, RenderBold: true, RenderUppercase: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center)
+            ),
+            Disabled: (
+              Background: (Color: #2c3a4a),
+              LabelStyle: (FontSize: 14, RenderBold: true, RenderUppercase: true, TextColor: #797b7c, HorizontalAlignment: Center, VerticalAlignment: Center)
+            )
+          );
+          Text: "Aceitar";
+        }
+      }
+    }
+  }
+}
