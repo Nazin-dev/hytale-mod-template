@@ -1,161 +1,135 @@
-# Hytale Plugin Template
+# ModTest
 
-A ready-to-use starting point for creating Hytale server plugins with Java, _or Kotlin_. If you've
-been using the Asset Editor and want to start writing server-side logic — custom commands, event
-handling, gameplay systems — this is the simplest place to begin.
+Mod de teste para Hytale, construído sobre o template oficial de modding e usado como base
+para experimentação com a API do servidor (`com.hypixel.hytale.server.core`).
 
-This template uses the [Hytale Gradle Plugin](https://github.com/AzureDoom/Hytale-Gradle-Plugin),
-a Gradle plugin maintained by AzureDoom for Hytale mod/plugin development. It handles the repetitive
-project setup work for you, including manifest generation, validation, local server runs, IDE source
-setup, and optional hosted Hytale Javadoc injection.
+## Features
 
-## How to start
+- **`/welcome`** — abre uma página customizada com painel azul-marinho, saudação personalizada
+  e botão de fechar (estilo do design system do Hytale).
+- **`/terms`** — abre uma tela de aceite de termos com texto rolável, checkbox de confirmação
+  e botões "Aceitar"/"Recusar" habilitados condicionalmente.
+- **Mensagem de boas-vindas opcional** — quando habilitada no `config.json`, envia uma mensagem
+  no chat para cada player que entra no servidor.
 
-1. Copy the template by downloading it or using the **Use this template** button.
-2. [Configure or install the Java SDK](https://hytalemodding.dev/en/docs/guides/plugin/setting-up-env)
-   to use Java 25. JetBrains Runtime is recommended for the best hot-reload/debugging experience.
-3. Open the project in your favorite IDE. We recommend
-   [IntelliJ IDEA](https://www.jetbrains.com/idea/download).
-4. Update the project values in `gradle.properties`:
-    - `rootProject.name` in `settings.gradle.kts`
-    - `group`
-    - `manifest_group`
-    - `mod_name`
-    - `mod_id`
-    - `main_class`
-    - `mod_author`
-    - `mod_description`
-    - `mod_url`
-5. Optionally run `./gradlew` if your IDE does not automatically sync the project.
-6. Prepare the Hytale development environment:
-
-   ```bash
-   ./gradlew setupHytaleDev
-   ```
-
-7. Run the local development server:
-
-   ```bash
-   ./gradlew runServer
-   ```
-
-> On Windows, use `./gradlew.bat` or `gradlew.bat` instead of `./gradlew`. The Gradle wrapper is
-> included so you do not need to install Gradle separately; only Java is required.
-
-When the server starts, the output may prompt you to authorize your Hytale server. After that, you
-can begin developing your plugin while the server handles local development runs.
-
-From here, the [HytaleModding guides](https://hytalemodding.dev/en/docs/guides/plugin/build-and-test)
-cover more details.
-
-## Hytale Gradle Plugin
-
-This template is built around AzureDoom's `com.azuredoom.hytale-tools` Gradle plugin.
-
-The plugin is configured in `build.gradle.kts`:
-
-```kotlin
-plugins {
-    idea
-    java
-    id("com.azuredoom.hytale-tools") version "1.+"
-}
-```
-
-The AzureDoom Maven repository is configured in `settings.gradle.kts`:
-
-```kotlin
-pluginManagement {
-    repositories {
-        gradlePluginPortal()
-        mavenCentral()
-        maven {
-            name = "AzureDoom Maven"
-            url = uri("https://maven.azuredoom.com/mods")
-        }
-    }
-}
-```
-
-Most plugin-specific settings are controlled from `gradle.properties` and passed into the
-`hytaleTools` block in `build.gradle.kts`. This keeps common project metadata in one easy-to-edit
-place.
-
-For full plugin documentation, configuration options, tasks, and multi-project setup, visit the
-[Hytale Gradle Plugin repository](https://github.com/AzureDoom/Hytale-Gradle-Plugin).
-
-## Useful commands
-
-```bash
-# Sync/setup the local Hytale development environment
-./gradlew setupHytaleDev
-
-# Run the local Hytale server
-./gradlew runServer
-
-# Run the server with debugging and hot swap enabled
-./gradlew runServer -Ddebug=true -Dhotswap=true
-
-# Check your JVM and hot swap setup
-./gradlew hytaleJvmDoctor
-
-# Build the plugin
-./gradlew build
-
-# Refresh dependencies if something fails to resolve
-./gradlew build --refresh-dependencies
-```
-
-## Project structure
+## Estrutura do projeto
 
 ```text
-src/main/java/        Plugin source code
-src/main/resources/   Plugin resources, including manifest.json
-gradle.properties     Main template configuration
-build.gradle.kts      Gradle build and Hytale Gradle Plugin configuration
-settings.gradle.kts   Plugin repositories and project name
+src/main/java/dev/nazin/
+  ModTest.java              # Plugin principal (entry point)
+  commands/                 # Comandos /xyz (AbstractCommand)
+  config/                   # Configurações persistentes (Codec)
+  data/                     # Componentes ECS customizados (Component<EntityStore>)
+  listeners/                # Handlers de eventos (PlayerReadyEvent, etc.)
+  pages/                    # Telas customizadas (CustomUIPage)
+  systems/                  # Sistemas tick / lógica de mundo
+  util/                     # Utilitários reutilizáveis
+
+src/main/resources/
+  manifest.json             # Gerado pelo Hytale Gradle Plugin
+  Common/UI/Custom/Pages/   # Arquivos .ui das telas customizadas
 ```
 
-## Manifest configuration
+Pastas `data/`, `systems/`, `util/` estão preparadas (com `.gitkeep`) para crescer conforme
+o mod evolui.
 
-The generated `manifest.json` is driven by the values in `gradle.properties`, including:
+## Pré-requisitos
 
-- `manifest_group`
-- `mod_id`
-- `version`
-- `mod_description`
-- `mod_author`
-- `mod_url`
-- `main_class`
-- `manifest_dependencies`
-- `manifest_opt_dependencies`
-- `manifestServerVersion`
+- **Java 25** — recomendado JetBrains Runtime para hot-reload completo
+- **Gradle** — usa o wrapper incluído (`gradle.bat` no Windows, `./gradlew` no resto)
+- **Hytale** instalado e autenticado (necessário para baixar os assets na primeira execução)
 
-After changing these values, run:
+Verifique seu setup:
 
 ```bash
-./gradlew updatePluginManifest
+gradle.bat hytaleJvmDoctor
 ```
 
-## Troubleshooting
+## Fluxo de desenvolvimento
 
-- **Gradle sync fails in IntelliJ** — Check that Java 25 is installed and configured under
-  **File → Project Structure → SDKs**.
-- **The Hytale Gradle Plugin does not resolve** — Make sure `settings.gradle.kts` includes the
-  AzureDoom Maven repository at `https://maven.azuredoom.com/mods`.
-- **Build fails with missing dependencies** — Run `./gradlew build --refresh-dependencies` and make
-  sure you have internet access.
-- **Permission denied on `./gradlew`** — Run `chmod +x gradlew` on macOS/Linux.
-- **Hot reload or enhanced class redefinition does not work** — Use JetBrains Runtime and try
-  `./gradlew hytaleJvmDoctor` to verify your JVM setup.
+### Primeira execução
 
-## Resources
+```bash
+gradle.bat setupHytaleDev
+gradle.bat runServer
+```
 
-- [Hytale Gradle Plugin](https://github.com/AzureDoom/Hytale-Gradle-Plugin)
-- [Hytale Modding Guides](https://hytalemodding.dev)
+A primeira execução baixa ~1.5 GB de assets do Hytale e exige autenticação OAuth.
+
+### Loop de desenvolvimento
+
+```bash
+# inicia o servidor com debug e hot-swap habilitados (uma vez)
+gradle.bat runServer -Ddebug=true -Dhotswap=true
+
+# editar código Java ou .ui
+# recompilar (no IntelliJ: Ctrl+Shift+F9)
+# reconectar no jogo e testar
+```
+
+Mudanças em corpos de método refletem sem reiniciar o servidor. Reinicie quando:
+
+- Adicionar/remover registros no `setup()`
+- Adicionar campos novos em classes
+- Registrar novos componentes ECS
+
+### Build de release
+
+```bash
+gradle.bat build
+```
+
+Saída em `build/libs/ModTest-<versao>.jar`.
+
+## Configuração
+
+Após o primeiro `runServer`, o arquivo `run/config/<plugin>/config.json` é criado:
+
+```json
+{
+  "EnableWelcomeMessage": false
+}
+```
+
+Edite e reinicie o servidor para aplicar.
+
+## Adicionando uma tela customizada
+
+1. Crie o layout em `src/main/resources/Common/UI/Custom/Pages/<NomePage>.ui`
+   - Sintaxe documentada nos arquivos extraíveis de `Assets.zip` (referência viva)
+   - **Não importe `$C = "../Common.ui"`** — esse import falha em asset packs de mod;
+     use cores e estilos inline.
+2. Crie a classe Java em `dev/nazin/pages/<NomePage>.java`:
+   - `extends BasicCustomUIPage` para telas estáticas
+   - `extends InteractiveCustomUIPage<T>` para telas com eventos (botão, checkbox, etc.)
+3. Crie um comando em `dev/nazin/commands/` que faz:
+   ```java
+   world.execute(() -> {
+       player.getPageManager().openCustomPage(ref, store, new MinhaTela(playerRef));
+   });
+   ```
+4. Registre o comando no `ModTest.setup()`.
+
+## Lições aprendidas
+
+- Toda operação no ECS (ler/escrever componentes, abrir páginas, mexer em entidades)
+  deve rodar dentro de `world.execute(() -> ...)`. Comandos rodam no `ForkJoinPool`,
+  mas mexer no ECS exige a `WorldThread`.
+- Em `.ui`, texto literal **precisa de aspas duplas**: `Text: "Hello"`.
+- `CheckBox` raw com ID custom não resolve `.Value`. Sempre envolva em `Group` wrapper
+  com o `CheckBox` interno tendo ID `#CheckBox`.
+- Eventos de UI chegam com tipos específicos: `Codec.BOOLEAN` para checkbox,
+  `Codec.STRING` para text field, etc. — usar o codec errado faz o evento sumir
+  silenciosamente.
+- Erros de parse em `.ui` quebram a inicialização do servidor inteiro. Salve mudanças
+  pequenas e teste incrementalmente.
+
+## Recursos
+
+- [Hytale Modding Docs](https://hytalemodding.dev)
 - [Hytale Modding Discord](https://discord.gg/hytalemodding)
+- [Hytale Gradle Plugin](https://github.com/AzureDoom/Hytale-Gradle-Plugin)
 
-## License
+## Licença
 
-Add your own license after copying the template. We recommend MIT, BSD, or Apache to keep the
-modding community open.
+MIT — veja `gradle.properties` (`mod_license`).
