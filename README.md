@@ -1,7 +1,12 @@
-# ModTest
+# hytale-mod-template
 
-Mod de teste para Hytale, construído sobre o template oficial de modding e usado como base
-para experimentação com a API do servidor (`com.hypixel.hytale.server.core`).
+Template pessoal para criação de mods do [Hytale](https://hytale.com), construído sobre o
+template oficial de modding com convenções, estrutura escalável e exemplos de uso da API do
+servidor (`com.hypixel.hytale.server.core`).
+
+Use o botão **"Use this template"** no GitHub para criar um repositório novo a partir deste
+ponto de partida. O mod de exemplo incluído (`ModTest`) demonstra os padrões principais que
+você vai adaptar para o seu próprio mod.
 
 ## Features
 
