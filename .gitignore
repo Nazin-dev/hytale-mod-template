@@ -1,12 +1,27 @@
+# Build artifacts
 .gradle/
 build/
 out/
 run/
+
+# IDE - IntelliJ
 .idea/
 *.iml
 *.ipr
 *.iws
+
+# IDE - Eclipse
 .classpath
 .project
 .settings/
-.vscode
+
+# IDE - VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.bak
+*.log
