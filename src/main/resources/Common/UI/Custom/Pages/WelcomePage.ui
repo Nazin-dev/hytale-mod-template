@@ -1,0 +1,68 @@
+Group {
+  Background: (Color: #000000(0.6));
+
+  Group {
+    LayoutMode: Middle;
+
+    Group {
+      Anchor: (Width: 600, Height: 320);
+      Background: (Color: #16202e);
+      LayoutMode: Top;
+
+      Label {
+        Anchor: (Height: 38, Top: 28, Bottom: 6);
+        Style: (
+          FontSize: 18,
+          HorizontalAlignment: Center,
+          RenderBold: true,
+          RenderUppercase: true,
+          TextColor: #b4c8c9,
+          LetterSpacing: 1
+        );
+        Text: "Bem-vindo ao servidor";
+      }
+
+      Label #Greeting {
+        Anchor: (Height: 34, Bottom: 8);
+        Style: (
+          FontSize: 24,
+          HorizontalAlignment: Center,
+          TextColor: #ffffff,
+          RenderBold: true
+        );
+        Text: "";
+      }
+
+      Label #Description {
+        Anchor: (Height: 56, Bottom: 18);
+        Padding: (Horizontal: 48);
+        Style: (
+          FontSize: 14,
+          HorizontalAlignment: Center,
+          TextColor: #96a9be,
+          Wrap: true
+        );
+        Text: "Servidor de teste construido com o template oficial de modding do Hytale.";
+      }
+
+      TextButton #CloseButton {
+        Anchor: (Width: 180, Height: 40, Bottom: 28);
+        Style: (
+          Default: (
+            Background: (Color: #a64545),
+            LabelStyle: (FontSize: 14, RenderBold: true, RenderUppercase: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center)
+          ),
+          Hovered: (
+            Background: (Color: #c95757),
+            LabelStyle: (FontSize: 14, RenderBold: true, RenderUppercase: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center)
+          ),
+          Pressed: (
+            Background: (Color: #832929),
+            LabelStyle: (FontSize: 14, RenderBold: true, RenderUppercase: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center)
+          )
+        );
+        Text: "Fechar";
+      }
+    }
+  }
+}
