@@ -39,6 +39,22 @@ hytaleTools {
 
 repositories {
     mavenCentral()
+    mavenLocal()
+}
+
+// Optional: if you followed the "Browsing the Server JAR" guide and installed
+// the decompiled server into your local Maven repo, this dep gives IntelliJ
+// full navigation and autocomplete into com.hypixel.hytale.server.* classes.
+// Harmless if the jar is absent — the guard below skips the dep.
+// Guide: https://hytalemodding.dev/en/docs/guides/plugin/browsing-serverjar
+val strippedServerJar = file(
+    "${System.getProperty("user.home")}/.m2/repository/com/hypixel/hytale/HytaleServer-stripped/1.0-SNAPSHOT/HytaleServer-stripped-1.0-SNAPSHOT.jar"
+)
+
+dependencies {
+    if (strippedServerJar.exists()) {
+        compileOnly("com.hypixel.hytale:HytaleServer-stripped:1.0-SNAPSHOT")
+    }
 }
 
 tasks.named<Jar>("jar") {
